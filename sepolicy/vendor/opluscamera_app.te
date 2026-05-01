@@ -1,0 +1,85 @@
+app_domain(opluscamera_app)
+net_domain(opluscamera_app)
+
+allow opluscamera_app adsprpcd_file:dir r_dir_perms;
+allow opluscamera_app public_adsprpcd_file:file r_file_perms;
+
+# vendor_data_file: app-private dirs that OPLUS seapp_contexts relabels to
+# vendor_data_file. IOWContPool threads atomically rename .tmp -> final for
+# queueTiming/frameIndex post-process artifacts; IORoutine renames job_*_*
+# directories across parents (needs reparent); ReportThread rmdirs
+# statistics_data after a run.
+allow opluscamera_app vendor_data_file:dir  { read open search write add_name remove_name create getattr rename rmdir reparent };
+allow opluscamera_app vendor_data_file:file { read open write create unlink getattr rename setattr };
+allow opluscamera_app vendor_camera_update_data_file:file { read open write create unlink getattr };
+allow opluscamera_app vendor_camera_update_data_file:dir { read open search write add_name remove_name create getattr };
+allow opluscamera_app vendor_xdsp_device:file { read open write create unlink getattr };
+allow opluscamera_app vendor_xdsp_device:chr_file { read open write create unlink getattr ioctl };
+allow opluscamera_app vendor_xdsp_device:dir { read open search write add_name remove_name create getattr };
+allow opluscamera_app vendor_qdsp_device:file { read open write create unlink getattr };
+allow opluscamera_app vendor_qdsp_device:dir { read open search write add_name remove_name create getattr };
+allow opluscamera_app proc_ufs_file:file { read open write create getattr };
+allow opluscamera_app opluscamera_app_data_file:file { read open write create unlink getattr };
+allow opluscamera_app opluscamera_app_data_file:dir { read open search write add_name remove_name create getattr };
+
+# FastRPC devices
+# vendor_qdsp_device: read-only only — neverallow on SM8750 blocks write/append
+# for non-HAL domains. The camera app only needs to open/read/ioctl for DSP
+# session setup; actual writes go through the HAL.
+allow opluscamera_app vendor_qdsp_device:chr_file { ioctl read };
+
+# selinuxfs
+allow opluscamera_app selinuxfs:file { read open };
+
+# ADSP RPC dir search
+allow opluscamera_app adsprpcd_file:dir search;
+
+# Binder: camera app ↔ camera HAL
+allow opluscamera_app hal_camera_default:binder { call transfer };
+
+# Camera properties
+get_prop(opluscamera_app, vendor_camera_prop)
+dontaudit opluscamera_app default_prop:file { read open getattr map };
+get_prop(opluscamera_app, camera_config_prop)
+binder_use(opluscamera_app)
+binder_call(opluscamera_app, system_server)
+binder_call(opluscamera_app, surfaceflinger)
+allow opluscamera_app vendor_default_prop:file { open read getattr map };
+
+
+
+allow opluscamera_app activity_service:service_manager find;
+allow opluscamera_app display_service:service_manager find;
+allow opluscamera_app surfaceflinger_service:service_manager find;
+allow opluscamera_app package_native_service:service_manager find;
+allow opluscamera_app permission_service:service_manager find;
+dontaudit opluscamera_app vendor_hal_qspmhal_service:service_manager find;
+
+
+# Allow binder communication with QSPM HAL
+allow opluscamera_app vendor_hal_qspmhal_default:binder { call transfer };
+
+
+# Offline camera HAL service - post-processing pipeline (HW JPEG, gainmap).
+# Cannot be granted from app domain due to a neverallow in
+# device/qcom/sepolicy_vndr/sm8750/generic/vendor/common/hal_camera.te:92
+# (only HAL domains may bind this service). Granting it would require
+# patching the upstream qcom sepolicy_vndr neverallow, which we don't do.
+# Without this rule, hw_jpeg_aidl.cpp logs "m_offlineCameraService is null!"
+# and the HW JPEG / gainmap post-process path doesn't run. That post-process
+# path is already broken upstream of here by the libAlgoProcess SDK-35 vs
+# SDK-36 P010 stride bug, so this loss is moot until that's fixed too.
+# allow opluscamera_app vendor_hal_offlinecamera_service:service_manager find;
+
+# ISystemSuspend - APS uses wakelocks during deferred jobs to prevent suspend
+# during multi-frame stitching (HDR brackets, RTB bokeh, AINIGHT).
+allow opluscamera_app hal_system_suspend_service:service_manager find;
+
+# /data/vendor/camera/ readable by app for state/metadata pull
+# (preview_documen and RefFrameProcess threads).
+allow opluscamera_app vendor_camera_data_file:dir search;
+
+# Shell tmp dir search and cgroup_v2 walk - touched by preview_documen thread
+# when probing process state during defer-job dispatch.
+allow opluscamera_app shell_data_file:dir search;
+allow opluscamera_app cgroup_v2:dir search;

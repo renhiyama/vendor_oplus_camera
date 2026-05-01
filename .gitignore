@@ -1,0 +1,4 @@
+# Build markers and editor leftovers
+.patches-applied
+*.swp
+*~

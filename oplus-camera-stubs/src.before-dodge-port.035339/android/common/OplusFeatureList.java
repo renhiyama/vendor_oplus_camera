@@ -1,0 +1,8 @@
+package android.common;
+
+public class OplusFeatureList {
+    public OplusFeatureList() {}
+    public enum OplusIndex {
+        IOplusScrollOptimizationHelper, IOplusCommonInjector, IOplusCameraUtils, IOplusViewDebugManager, IOplusEnterpriseAndOperatorFeature, IOplusCursorFeedbackManager, IJankManager, IOplusMultiUserStatisticsManager, IOplusViewHooks, IOplusRGBNormalizeManager, IOplusViewRootUtil, IOplusAccidentallyTouchHelper, IOplusScrollToTopManager, IOplusUIFirstManager, IOplusNavDecorNavBarBgManager, IOplusFontManager, IOplusGradientHooks, IOplusCompactWindowAppManager, ITextJustificationHooks, IOplusFloatingToolbarUtil, IOplusInputMethodServiceUtils, ITypefaceExt, IOplusDirectViewHelper, IOplusMultiApp, IOplusDeepThinkerManager, IOplusFavoriteManager, IOplusResolverManager, IOplusReorderActionMenuManager, IOplusAppDynamicFeatureManager, IOplusDragTextShadowHelper, IUxIconPackageManagerExt, IOplusResolverStyle, IOplusDailyBattProtoManager, StartAOSPExtensionPluginFactory, IOplusScreenShotEuclidManager, IOplusDynamicVsyncFeature, IOplusPerformanceManager, IOplusCustomizeTextViewFeature, IOplusHiddenApiManagerExt, IOplusAutoLayoutManager, IOplusViewExtractManager, IOplusAppHeapManager, IOplusOverScrollerHelper, IOplusNecManager, IOplusThemeStyle, IOplusZenModeFeature, IOplusDarkModeManager, IOplusPreLoadSplashManager, IOplusPermissionCheckInjector, IOplusViewCacheManager, IOplusBurmeseZgHooks, IOplusAutoResolutionFeature, IOplusScrollManager, IOplusViewDragManager, IOAppNetControlManager, IOplusThemeManager, IOplusCameraManager, IOplusResourceManager, EndAOSPExtensionPluginFactory;
+    }
+}

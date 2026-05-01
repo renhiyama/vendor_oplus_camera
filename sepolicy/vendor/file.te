@@ -1,0 +1,5 @@
+type public_adsprpcd_file, file_type;
+# Match AOSP convention for /proc-labeled types: fs_type + proc_type (NOT
+# file_type — file_type would trip init/vendor_init's wide allow on
+# {file_type - <exceptions>}:dir against the proc_type:dir neverallow.)
+type proc_ufs_file, fs_type, proc_type;

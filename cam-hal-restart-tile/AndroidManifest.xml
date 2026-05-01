@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.pagani.camhalrestart">
+
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="36" />
+
+    <application
+        android:label="Cam HAL Restart"
+        android:icon="@android:drawable/ic_popup_sync"
+        android:allowBackup="false">
+
+        <service
+            android:name=".HalRestartTile"
+            android:exported="true"
+            android:icon="@android:drawable/ic_popup_sync"
+            android:label="Restart Cam HAL"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Also expose as broadcast for adb-driven restart (no root needed
+             from adb shell since the app itself shells out via su). -->
+        <receiver
+            android:name=".HalRestartReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.pagani.camhalrestart.RESTART" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

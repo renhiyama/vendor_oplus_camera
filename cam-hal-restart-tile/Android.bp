@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: Apache-2.0
+// Tiny Quick Settings tile that restarts the camera HAL via Magisk's su.
+// Used during pagani's OplusCamera bring-up — when the OEM AI pipeline
+// fails (libqaisw_oem.so / libsnpe_oem.so are missing on custom ROM), the
+// HAL provider crashes and subsequent camera opens inherit a corrupt
+// state. Tapping the tile gives us a clean HAL between launches.
+//
+// Trigger paths:
+//   - Tap the QS tile from the notification shade
+//   - `adb shell am broadcast -a com.pagani.camhalrestart.RESTART`
+//   - Or just `adb shell su -c 'setprop ctl.restart vendor.camera-provider'`
+
+android_app {
+    name: "CamHalRestartTile",
+    srcs: ["src/**/*.java"],
+    manifest: "AndroidManifest.xml",
+    sdk_version: "current",
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    optimize: {
+        enabled: false,
+    },
+}

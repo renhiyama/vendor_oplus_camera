@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: Apache-2.0
+// pagani: stub jar providing no-op definitions of OEM framework classes that
+// OplusCamera (v6.020.863, OnePlus 13s) and the IPU SDK
+// (com.oplus.camera.unit.sdk.jar) reference but that aren't part of stock
+// AOSP framework.jar. Shipped on PRODUCT_BOOT_JARS so it is visible to ALL
+// classloaders — uses-library only puts it in the app's classloader, which
+// can't be seen by the IPU SDK's separate shared-library classloader.
+//
+// Safe on the boot classpath because every method/field here only depends on
+// AOSP framework classes (no OplusBaseConfiguration etc.) — that's why the
+// full oplus-framework.jar fails dex2oat here but our stubs pass.
+
+java_library {
+    name: "oplus-camera-stubs",
+    srcs: ["src/**/*.java"],
+    platform_apis: true,
+    installable: true,
+}

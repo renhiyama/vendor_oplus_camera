@@ -1,0 +1,18 @@
+# Binary blobs go through git-lfs to keep the working tree size sane.
+# Native libs
+*.so filter=lfs diff=lfs merge=lfs -text
+# Apps
+*.apk filter=lfs diff=lfs merge=lfs -text
+# Pre-built java / dex
+*.jar filter=lfs diff=lfs merge=lfs -text
+*.dex filter=lfs diff=lfs merge=lfs -text
+# Camera tuning blobs / binary configs
+*.bin filter=lfs diff=lfs merge=lfs -text
+*.bix filter=lfs diff=lfs merge=lfs -text
+*.eai filter=lfs diff=lfs merge=lfs -text
+*.model filter=lfs diff=lfs merge=lfs -text
+*.pfm filter=lfs diff=lfs merge=lfs -text
+*.dat filter=lfs diff=lfs merge=lfs -text
+*.pb filter=lfs diff=lfs merge=lfs -text
+# Proprietary backups
+*.bak filter=lfs diff=lfs merge=lfs -text
